@@ -64,7 +64,7 @@ console.log('passed here 1');
 //     }
 // }
 
-//then/catch
+         // call via then/catch
 // console. log ("passed here 0");
 // maslahatBering (25)
 // .then( (data) => {
@@ -77,7 +77,7 @@ console.log('passed here 1');
 
 
 
-// asyn/await
+         // call via asyn/await
 // async function run() {
 // let javob = await maslahatBering(25);
 // console.log(javob);
@@ -87,6 +87,7 @@ console.log('passed here 1');
 // console.log(javob);
 //}
 //run();
+
 
 
 
@@ -102,6 +103,8 @@ console.log('passed here 1');
 // return count;
 // }
 // console.log(countLetter("e", "engineer"));
+
+
 
 
 
