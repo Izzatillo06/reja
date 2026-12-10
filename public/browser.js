@@ -7,12 +7,12 @@ function itemTemplate(item) {
         <span class="item-text">${item.reja}</span>
           <div>
             <button
-             data-it="${item._id}" 
+             data-id="${item._id}" 
               class ="edit-me btn btn-secondary btn-sm mr-1">
               O'zgartirish
             </button>
             <button 
-            data-it="${item._id}"  
+            data-id="${item._id}"  
             class="delete-me btn btn-danger btn-sm" >
              O'chirish
             </button>
@@ -40,23 +40,21 @@ axios
 
 document.addEventListener("click", function (e) {
     // delete oper
-//    console.log(e.target);
     if (e.target.classList.contains("delete-me")) {
      if (confirm("Aniq o'chirmoqchimisiz")) {
        axios
-       .post("/delete-item", {id: e.target.getAttribute("data-id")})
+       .post("/delete-item", {id: e.target.getAttribute("data-id") })
        .then((respose) => {
         console.log(respose.data);
         e.target.parentElement.parentElement.remove();
        })
-       .catch((err) => {
-        console.log("Iltimos qaytadan harakat qiling")
-       });
+       .catch((err) => {});
+        console.log("Iltimos qaytadan harakat qiling");
      }
     }
     // edit oper
-    if(e.target.classList.contains("edit-me"))
-        alert("siz edit tugmasini bosdingiz")
+    if(e.target.classList.contains("edit-me")) {
+    }
 });
 
 

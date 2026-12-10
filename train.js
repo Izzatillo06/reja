@@ -1,4 +1,91 @@
-           //NodeJS event loop va Callback functionlar
+             // MITASK-C 
+// Shunday class tuzing tuzing nomi Shop, 
+// va uni constructoriga 3 hil mahsulot pass bolsin,
+//  hamda classning 3ta methodi bolsin, biri qoldiq,
+//  biri sotish va biri qabul.
+//  Har bir method ishga tushgan vaqt ham log qilinsin.
+// MASALAN: const shop = new Shop(4, 5, 2); 
+// shop.qoldiq() return hozir 20:40da 4ta non, 
+// 5ta lagmon va 2ta cola mavjud! 
+// shop.sotish('non', 
+// 3) & shop.qabul('cola', 
+// 4) & shop.qoldiq() return hozir 20:50da 1ta non, 5ta lagmon va 6ta cola mavjud!
+
+function vaqtHozir() {
+    return new Date().toLocaleTimeString("uz-Uz", {
+        hour: "2-digit",
+        minute: "2-digit",
+        hour12: false,
+    });
+}
+
+class Shop {
+    constructor(non, lagmon, cola) {
+        this.products = { non, lagmon, cola };
+    }
+
+    qoldiq() {
+        const natija = `Hozir ${vaqtHozir()}da ${this.products.non}ta non, ${this.products.lagmon}ta lagmon va ${this.products.cola}ta cola mavjud!`;
+        console.log(natija);
+        return natija;
+    }
+
+    sotish(mahsulot, miqdor) {
+        if (!Object.prototype.hasOwnProperty.call(this.products, mahsulot)) {
+            throw new Error("Bunday mahsulot do'konda yo'q");
+        }
+        if (!Number.isInteger(miqdor) || miqdor <= 0) {
+            throw new Error("Miqdor musbat butun son bo'lishi kerak");
+        }
+        if (this.products[mahsulot] < miqdor) {
+            const natija = `Hozir ${vaqtHozir()}da ${mahsulot} yetarli emas`;
+            console.log(natija);
+            return natija;
+        }
+
+        this.products[mahsulot] -= miqdor;
+        const natija = `Hozir ${vaqtHozir()}da ${miqdor}ta ${mahsulot} sotildi`;
+        console.log(natija);
+        return natija;
+    }
+
+    qabul(mahsulot, miqdor) {
+        if (!Object.prototype.hasOwnProperty.call(this.products, mahsulot)) {
+            throw new Error("Bunday mahsulot do'konda yo'q");
+        }
+        if (!Number.isInteger(miqdor) || miqdor <= 0) {
+            throw new Error("Miqdor musbat butun son bo'lishi kerak");
+        }
+
+        this.products[mahsulot] += miqdor;
+        const natija = `Hozir ${vaqtHozir()}da ${miqdor}ta ${mahsulot} qabul qilindi`;
+        console.log(natija);
+        return natija;
+    }
+}
+
+const shop = new Shop(4, 5, 2);
+shop.qoldiq();
+shop.sotish("non", 3);
+shop.qabul("cola", 4);
+shop.qoldiq();
+
+
+
+
+
+
+
+
+
+
+
+
+
+ 
+ 
+ 
+ //NodeJS event loop va Callback functionlar
 // console. log ("Jack Ma maslahatlari");
 // const list = [
 // "yahshi talaba boling", // 0-20
@@ -124,5 +211,3 @@
 // }
 
 // console.log(countDigits("ad2a54y79wet0sfgb9"));
-
-
