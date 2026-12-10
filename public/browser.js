@@ -19,7 +19,6 @@ function itemTemplate(item) {
           </div>
         </li>`;
 }
-
 let createField = document.getElementById("create-field")
 
  document.getElementById("create-form").addEventListener("submit", function (e) {
@@ -38,3 +37,26 @@ axios
    console.log("Iltimos qaytadan harakat qiling");
   });
 });
+
+document.addEventListener("click", function (e) {
+    // delete oper
+//    console.log(e.target);
+    if (e.target.classList.contains("delete-me")) {
+     if (confirm("Aniq o'chirmoqchimisiz")) {
+       axios
+       .post("/delete-item", {id: e.target.getAttribute("data-id")})
+       .then((respose) => {
+        console.log(respose.data);
+        e.target.parentElement.parentElement.remove();
+       })
+       .catch((err) => {
+        console.log("Iltimos qaytadan harakat qiling")
+       });
+     }
+    }
+    // edit oper
+    if(e.target.classList.contains("edit-me"))
+        alert("siz edit tugmasini bosdingiz")
+});
+
+
