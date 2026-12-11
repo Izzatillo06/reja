@@ -1,3 +1,14 @@
+            //MIT TASK D
+function checkContent(first, second) {
+    if (first.length !== second.length) return false;
+    return first.split("").sort().join("") === second.split("").sort().join("");
+}
+
+
+//console.log(checkContent("hello", "world"));      // true
+//console.log(checkContent("hello2", "world2"));   // false
+console.log(checkContent("hello3", "word3"));     // true
+
              // MITASK-C 
 // Shunday class tuzing tuzing nomi Shop, 
 // va uni constructoriga 3 hil mahsulot pass bolsin,
