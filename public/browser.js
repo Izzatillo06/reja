@@ -1,5 +1,3 @@
-// const { response } = require("../app");
-
 console.log("FrontEnd JS ishga tushdi");
 
 function itemTemplate(item) {
@@ -67,7 +65,7 @@ document.addEventListener("click", function (e) {
           new_input: userInput,
         })
         .then((respons) => {
-          console.log(response.data);
+          console.log(respons.data);
           e.target.parentElement.parentElement.querySelector(
             ".item-text"
           ).innerHTML = userInput;
